@@ -1,0 +1,22 @@
+# Django and Python
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+*.egg-info/
+*.egg/
+.git/
+.env
+venv/
+env/
+.venv/
+
+# Django specific
+db.sqlite3
+staticfiles/
+media/
+
+# Docker
+.dockerignore
+Dockerfile*
+docker-compose.yml

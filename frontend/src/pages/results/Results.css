@@ -1,0 +1,32 @@
+.results-page {
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 20px;
+  font-family: system-ui, -apple-system, sans-serif;
+}
+
+.results-header {
+  margin-bottom: 30px;
+}
+
+.result-card {
+  margin-bottom: 30px;
+}
+
+.results-main {
+  margin-top: 30px;
+}
+
+.results-footer {
+  margin-top: 30px;
+  padding-top: 20px;
+  border-top: 1px solid #eee;
+  text-align: center;
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+}
+
+.results-table {
+  margin-top: 20px;
+}

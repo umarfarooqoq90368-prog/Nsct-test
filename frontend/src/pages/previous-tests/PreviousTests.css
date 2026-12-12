@@ -1,0 +1,14 @@
+.previous-tests-page {
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 20px;
+  font-family: system-ui, -apple-system, sans-serif;
+}
+
+.tests-header {
+  margin-bottom: 20px;
+}
+
+.tests-main {
+  margin-top: 30px;
+}

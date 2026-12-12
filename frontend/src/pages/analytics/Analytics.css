@@ -1,0 +1,85 @@
+.analytics-page {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 20px;
+  font-family: system-ui, -apple-system, sans-serif;
+}
+
+.analytics-header {
+  margin-bottom: 30px;
+}
+
+.analytics-card {
+  background: white;
+  border-radius: 8px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+  margin-bottom: 30px;
+}
+
+.result-card {
+  background: white;
+  border-radius: 8px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+  margin-bottom: 30px;
+}
+
+.chart-card {
+  background: white;
+  border-radius: 8px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+  margin-bottom: 20px;
+}
+
+.recommendations-card {
+  background: white;
+  border-radius: 8px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+  margin-bottom: 30px;
+}
+
+.univ-card {
+  background: white;
+  border-radius: 8px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+  margin-bottom: 30px;
+}
+
+.badge-custom {
+  margin: 2px;
+}
+
+/* Recharts specific overrides */
+.recharts-wrapper {
+  height: 300px !important;
+}
+
+.recharts-Bar {
+  stroke-width: 0.5px;
+}
+
+.recharts-XAxis text {
+  font-size: 12px;
+}
+
+.recharts-YAxis text {
+  font-size: 12px;
+}
+
+.recharts-Legend-wrapper {
+  bottom: -8px !important;
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+  .analytics-page {
+    padding: 10px;
+  }
+  
+  .ResponsiveContainer {
+    height: 200px !important;
+  }
+  
+  .Row > .Col {
+    margin-bottom: 10px;
+  }
+}

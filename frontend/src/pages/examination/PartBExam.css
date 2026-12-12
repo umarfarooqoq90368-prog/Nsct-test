@@ -1,0 +1,65 @@
+.part-b-exam-page {
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 20px;
+  font-family: system-ui, -apple-system, sans-serif;
+}
+
+.part-b-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+  padding-bottom: 20px;
+  border-bottom: 1px solid #eee;
+}
+
+.part-b-container {
+  background: white;
+  border-radius: 8px;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+  min-height: 600px;
+}
+
+.scenario-card {
+  border: 1px solid #ffe0e0;
+  border-radius: 8px;
+  padding: 20px;
+  margin-bottom: 20px;
+}
+
+.scenario-card .badge {
+  background: #ffe0e0;
+  color #e91e63;
+}
+
+.prompt-editor-card {
+  padding: 20px;
+}
+
+.prompt-editor-card .ant-card-header {
+  background: #fafafa;
+  border-bottom: 1px solid #eee;
+}
+
+.prompt-editor-card .ant-card-body {
+  padding: 20px 0;
+}
+
+.word-count-info {
+  text-align: right;
+  font-size: 12px;
+  color: #666;
+  margin-top: 8px;
+}
+
+.word-count-valid { color: #52c41a; }
+.word-count-too-short { color: #faad14; }
+.word-count-too-long { color; #e91e63; }
+
+.part-b-footer {
+  margin-top: 20px;
+  padding-top: 20px;
+  border-top: 1px solid #eee;
+  text-align: center;
+}
