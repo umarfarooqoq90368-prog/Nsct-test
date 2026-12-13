@@ -5,4 +5,9 @@ import { defineConfig } from 'vite'
 export default defineConfig({
   plugins: [react()],
   base: '/Nsct-test/',
+  build: {
+    rolldownOptions: {
+      external: ['react-bootstrap/css/bootstrap.min.css'],
+    },
+  },
 })
