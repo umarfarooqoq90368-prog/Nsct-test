@@ -268,9 +268,8 @@ const AITutor: React.FC<AITutorProps> = ({ studentId, initialProgram, initialSub
           <Card.Body>
             {messages.length === 0 && !loading ? (
               <EmptyState
-                icon={<Globe size="80" />
                 title="Start a conversation"
-                description="I'm ready to help you with your NSCT syllabus. Select your degree program above or login to save your chat history."
+                icon={<Globe size="80" />}
               />
             ) : (
               <div className="messages-container">
@@ -292,7 +291,7 @@ const AITutor: React.FC<AITutorProps> = ({ studentId, initialProgram, initialSub
                 ))}
               </div>
             )}
-          </Card.Header>
+          </Card.Body>
         </Card>
 
         {/* Send message form */}
@@ -323,7 +322,7 @@ const AITutor: React.FC<AITutorProps> = ({ studentId, initialProgram, initialSub
                 </Col>
               </Row>
             </Form>
-          </Card.Header>
+          </Card.Body>
         </Card>
       </main>
 
