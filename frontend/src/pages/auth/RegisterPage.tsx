@@ -1,16 +1,20 @@
 import React from "react"
-import { Input } from "react-bootstrap"
-import { Button } from "react-bootstrap"
 
 const RegisterPage: React.FC = () => {
   return (
     <div>
       <h2>Register</h2>
-      <Input.Group>
-        <Input placeholder="Username" />
-        <Input type="password" placeholder="Password" />
-        <Button type="primary">Create Account</Button>
-      </Input.Group>
+      <form>
+        <div>
+          <label htmlFor="username">Username</label>
+          <input type="text" id="username" placeholder="Username" />
+        </div>
+        <div>
+          <label htmlFor="password">Password</label>
+          <input type="password" id="password" placeholder="Password" />
+        </div>
+        <button type="submit" className="btn btn-primary">Create Account</button>
+      </form>
     </div>
   )
 }
