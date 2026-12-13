@@ -73,6 +73,8 @@ ASGI_APPLICATION = 'backend.asgi.application'
 # Database
 import os
 
+# Use PostgreSQL in production, SQLite for development
+# Set DB_ENGINE=django.db.backends.postgresql for production
 DATABASES = {
     'default': {
         'ENGINE': os.environ.get(
@@ -85,6 +87,11 @@ DATABASES = {
         'PORT': os.environ.get('DB_PORT', ''),
     }
 }
+
+# PostgreSQL pgvector configuration
+# When using PostgreSQL, ensure pgvector extension is available
+# Set PGVECTOR_ENABLED=true to attempt automatic extension installation
+PGVECTOR_ENABLED = os.environ.get('PGVECTOR_ENABLED', 'False').lower() == 'true'
 
 # Password validators
 AUTH_PASSWORD_VALIDATORS = []
@@ -141,6 +148,16 @@ REST_FRAMEWORK = {
 DEFAULT_RATE_LIMIT = os.environ.get('DEFAULT_RATE_LIMIT', '1000/day')
 DEFAULT_AUTH_RATE_LIMIT = os.environ.get('DEFAULT_AUTH_RATE_LIMIT', '100/day')
 
+# DRF throttle classes
+DEFAULT_THROTTLE_CLASSES = [
+    'rest_framework.throttling.AnonRateThrottle',
+    'rest_framework.throttling.UserRateThrottle',
+]
+DEFAULT_THROTTLE_RATES = {
+    'anon': DEFAULT_RATE_LIMIT,
+    'user': DEFAULT_AUTH_RATE_LIMIT,
+}
+
 # Session settings
 SESSION_COOKIE_AGE = 1209600  # 2 weeks
 SESSION_SAVE_EVERY_REQUEST = True
@@ -183,3 +200,8 @@ LOGGING = {
         },
     }
 }
+
+# AI Provider Configuration
+DEEPSEEK_API_KEY = os.environ.get('DEEPSEEK_API_KEY', '')
+OPENAI_API_KEY = os.environ.get('OPENAI_API_KEY', '')
+GEMINI_API_KEY = os.environ.get('GEMINI_API_KEY', '')

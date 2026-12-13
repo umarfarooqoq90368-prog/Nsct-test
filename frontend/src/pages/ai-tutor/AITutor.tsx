@@ -1,14 +1,24 @@
 import React, { useState, useEffect, useRef } from "react"
-import { 
-  Button, Card, Col, Row, Typography, 
-  Input, Form, Alert, Avatar,
-  InputGroup, AddCircle, MessageCircle, 
-  Loading, ErrorOutline, CheckCircle,
-  EmptyState
+import {
+  Button,
+  Card,
+  Col,
+  Row,
+  Typography,
+  Input,
+  Form,
+  Alert,
+  Avatar,
+  InputGroup,
+  AddCircle,
+  MessageCircle,
+  Loading,
+  ErrorOutline,
+  CheckCircle,
+  EmptyState,
 } from "antd"
 import { useQueryClient } from "@tanstack/react-query"
-import { Globe, Brain, Messages, 
-  Loader2, Shield, Clock } from "lucide-react"
+import { Globe, Brain, Messages, Loader2, Shield, Clock } from "lucide-react"
 import "./AITutor.css"
 
 interface Message {
@@ -31,12 +41,7 @@ interface AITutorProps {
   initialTopic?: string
 }
 
-const AITutor: React.FC<AITutorProps> = ({ 
-  studentId, 
-  initialProgram,
-  initialSubject,
-  initialTopic
-}) => {
+const AITutor: React.FC<AITutorProps> = ({ studentId, initialProgram, initialSubject, initialTopic }) => {
   const [messages, setMessages] = useState<Message[]>([])
   const [input, setInput] = useState("")
   const [loading, setLoading] = useState(false)
@@ -47,12 +52,15 @@ const AITutor: React.FC<AITutorProps> = ({
   // Initialize with a system message about the NSCT AI Tutor
   useEffect(() => {
     if (messages.length === 0) {
-      setMessages([{
-        id: "1",
-        role: "assistant",
-        content: "Hello! I'm your NSCT AI Tutor. I can help you study syllabus topics, explain concepts, answer questions about your courses, and generate practice questions. I'm grounded in your specific degree program syllabus.\n\nHow can I help you today?",
-        timestamp: new Date().toISOString(),
-      }])
+      setMessages([
+        {
+          id: "1",
+          role: "assistant",
+          content:
+            "Hello! I'm your NSCT AI Tutor. I can help you study syllabus topics, explain concepts, answer questions about your courses, and generate practice questions. I'm grounded in your specific degree program syllabus.\n\nHow can I help you today?",
+          timestamp: new Date().toISOString(),
+        },
+      ])
     }
   }, [messages.length])
 
@@ -60,22 +68,24 @@ const AITutor: React.FC<AITutorProps> = ({
   useEffect(() => {
     const loadChatHistory = async () => {
       if (!studentId) return
-      
+
       try {
         const res = await fetch(`/api/chat/sessions/?student_id=${studentId}`)
         const data = await res.json()
-        
+
         if (data && data.sessions) {
           // Set up messages from the most recent session
           const latestSession = data.sessions[0]
           if (latestSession.messages && latestSession.messages.length > 0) {
-            setMessages(latestSession.messages.map((msg: any) => ({
-              id: msg.id,
-              role: msg.message_type === "user" ? "user" : "assistant",
-              content: msg.content,
-              timestamp: msg.created_at,
-              metadata: msg.metadata,
-            })))
+            setMessages(
+              latestSession.messages.map((msg: any) => ({
+                id: msg.id,
+                role: msg.message_type === "user" ? "user" : "assistant",
+                content: msg.content,
+                timestamp: msg.created_at,
+                metadata: msg.metadata,
+              }))
+            )
           }
         }
       } catch (error) {
@@ -90,26 +100,26 @@ const AITutor: React.FC<AITutorProps> = ({
   const handleSend = async (e: React.FormEvent) => {
     e.preventDefault()
     const trimmedInput = input.trim()
-    
+
     if (!trimmedInput) return
-    
+
     setLoading(true)
-    
+
     // Add user message to state immediately
-    setMessages(prev => [...prev, {
+    setMessages((prev) => [...prev, {
       id: Date.now().toString(),
       role: "user",
       content: trimmedInput,
       timestamp: new Date().toISOString(),
     }])
-    
+
     setInput("")
     inputRef.current?.focus()
-    
+
     try {
       // Search for relevant syllabus content first
       const searchResults = await searchSyllabus(trimmedInput)
-      
+
       // Send to AI tutor with syllabus context
       const res = await fetch("/api/tutor/query/", {
         method: "POST",
@@ -118,7 +128,7 @@ const AITutor: React.FC<AITutorProps> = ({
         },
         body: JSON.stringify({
           query: trimmedInput,
-          conversation_history: messages.map(m => ({
+          conversation_history: messages.map((m) => ({
             role: m.role,
             content: m.content,
           })),
@@ -129,13 +139,13 @@ const AITutor: React.FC<AITutorProps> = ({
           },
           source_references: searchResults,
         }),
-      }
-      
+      })
+
       const data = await res.json()
-      
+
       if (res.ok) {
         // Add assistant response
-        setMessages(prev => [...prev, {
+        setMessages((prev) => [...prev, {
           id: Date.now().toString(),
           role: "assistant",
           content: data.response || "I'm processing your request...",
@@ -143,8 +153,8 @@ const AITutor: React.FC<AITutorProps> = ({
           metadata: {
             source_references: data.source_references || [],
           },
-        }]}
-        
+        }])
+
         // Update chat session with new messages
         if (studentId) {
           await fetch("/api/chat/sessions/save/", {
@@ -154,10 +164,12 @@ const AITutor: React.FC<AITutorProps> = ({
             },
             body: JSON.stringify({
               session_id: messages[messages.length - 1]?.id,
-              messages: messages.concat([{
-                role: "assistant",
-                content: data.response || "",
-              }]).map((m: any) => ({
+              messages: messages.concat([
+                {
+                  role: "assistant",
+                  content: data.response || "",
+                }
+              ]).map((m: any) => ({
                 id: m.id,
                 message_type: m.role,
                 content: m.content,
@@ -168,17 +180,16 @@ const AITutor: React.FC<AITutorProps> = ({
         }
       } else {
         // Show error
-        setMessages(prev => [...prev, {
+        setMessages((prev) => [...prev, {
           id: Date.now().toString(),
           role: "assistant",
           content: `Error: ${data.error || "Unknown error occurred"}`,
           timestamp: new Date().toISOString(),
-        }]}
+        }])
       }
-      
     } catch (error) {
       console.error("AI Tutor error:", error)
-      setMessages(prev => [...prev, {
+      setMessages((prev) => [...prev, {
         id: Date.now().toString(),
         role: "assistant",
         content: "Sorry, I'm having trouble responding. Please try again.",
@@ -229,7 +240,7 @@ const AITutor: React.FC<AITutorProps> = ({
       <Alert title="Configure Tutor">
         <p>
           Select your degree program to enable syllabus-grounded tutoring, or
-          <Button onClick={() => window.location.href="/login"}>login</Button> 
+          <Button onClick={() => window.location.href="/login"}>login</Button>
           to save chat history.
         </p>
       </Alert>
@@ -266,17 +277,16 @@ const AITutor: React.FC<AITutorProps> = ({
                 {messages.map((msg) => (
                   <div
                     key={msg.id}
-                    className={`message {msg.role}-message`}
+                    className={`message ${msg.role}-message`}
                   >
                     <Avatar
-      avatars={msg.role === "assistant" ? [{ avatar: msg.content.substring(0, 1) }] : []}
-      />
-      <div className="message-content">
-        <Typography.Text>{msg.content}</Typography.Text>
-        <Typography.Secondary small>
-          {new Date(msg.timestamp).toLocaleTimeString()}
-        </Typography.Secondary>
-      </div>
+                      avatars={msg.role === "assistant" ? [{ avatar: msg.content.substring(0, 1) }] : []}
+                    />
+                    <div className="message-content">
+                      <Typography.Text>{msg.content}</Typography.Text>
+                      <Typography.Secondary small>
+                        {new Date(msg.timestamp).toLocaleTimeString()}
+                      </Typography.Secondary>
                     </div>
                   </div>
                 ))}

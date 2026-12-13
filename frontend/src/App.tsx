@@ -29,24 +29,27 @@ function App() {
     <Router>
       <QueryClientProvider client={queryClient}>
         <Routes>
-        <Route path="/" element={<LandingPage />} />
-        <Route path="/register" element={<RegisterPage />} />
-        <Route path="/login" element={<LoginPage />} />
-        <Route path="/forgot-password" element={<ForgotPasswordPage />} />
-        <Route path="/dashboard" element={<StudentDashboard />} />
-        <Route path="/study-center" element={<StudyCenter />} />
-        <Route path="/subject/:subjectId" element={<SubjectDetails />} />
-        <Route path="/mcp-practice" element={<MCPQPractice />} />
-        <Route path="/full-exam" element={<ExaminationPage />} />
-        <Route path="/part-b-exam" element={<PartBExamPage />} />
-        <Route path="/results" element={<ResultsPage />} />
-        <Route path="/previous-tests" element={<PreviousTests />} />
-        <Route path="/ai-tutor" element={<AITutor />} />
-        <Route path="/analytics" element={<PerformanceAnalytics />} />
-        <Route path="/profile" element={<StudentProfile />} />
-        <Route path="/settings" element={<SettingsPage />} />
-        <Route path="/admin" element={<AdminDashboard />} />
+          <Route path="/" element={<LandingPage />} />
+          <Route path="/register" element={<RegisterPage />} />
+          <Route path="/login" element={<LoginPage />} />
+          <Route path="/forgot-password" element={<ForgotPasswordPage />} />
+          <Route path="/dashboard" element={<StudentDashboard />} />
+          <Route path="/study-center" element={<StudyCenter />} />
+          <Route path="/subject/:subjectId" element={<SubjectDetails />} />
+          <Route path="/mcp-practice" element={<MCPQPractice />} />
+          <Route path="/full-exam" element={<ExaminationPage />} />
+          <Route path="/part-b-exam" element={<PartBExamPage />} />
+          <Route path="/results" element={<ResultsPage />} />
+          <Route path="/previous-tests" element={<PreviousTests />} />
+          <Route path="/ai-tutor" element={<AITutor />} />
+          <Route path="/analytics" element={<PerformanceAnalytics />} />
+          <Route path="/profile" element={<StudentProfile />} />
+          <Route path="/settings" element={<SettingsPage />} />
+          <Route path="/admin" element={<AdminDashboard />} />
         </Routes>
       </QueryClientProvider>
     </Router>
+  )
 }
+
+export default App

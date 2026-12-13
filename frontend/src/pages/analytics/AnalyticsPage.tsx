@@ -1,11 +1,11 @@
 import React, { useEffect, useState } from "react"
-import { 
-  Card, Col, Row, Typography, 
-  Button, Spinner, Alert
+import {
+  Card, Col, Row, Typography,
+  Button, Spinner, Alert, Badge
 } from "antd"
 import { UseQuery, UseMutation } from "@tanstack/react-query"
 import { BarChart, Bar, XAxis, YAxis, Tooltip, Legend, ResponsiveContainer } from "recharts"
-import { Globe, BarChart as BarIcon, Smile, Frown, 
+import { Globe, BarChart as BarIcon, Smile, Frown,
   Loading, Clock, Shield } from "lucide-react"
 import "./Analytics.css"
 
@@ -173,12 +173,11 @@ const AnalyticsPage: React.FC = () => {
                       </Col>
                     </Row>
                     <Typography.Paragraph>
-                      <strong>Performance Category:</strong> 
-                        <Badge type={studentResult.performance_category.toLowerCase() as any}>
-                          {studentResult.performance_category}
-                        </Badge>
-                      </Typography.Paragraph>
-                    </Row>
+                      <strong>Performance Category:</strong>
+                      <Badge type={studentResult.performance_category.toLowerCase() as any}>
+                        {studentResult.performance_category}
+                      </Badge>
+                    </Typography.Paragraph>
                   </Card.Body>
                 </Card>
                 
@@ -261,54 +260,6 @@ const AnalyticsPage: React.FC = () => {
           </Card.Body>
         </Card>
       </header>
-
-      {/* University Analytics (conditionally shown for admins) */}
-      {universityAnalytics && (
-        <Card className="univ-card">
-          <Card.Header>
-            <Typography.Title3>University-Level Aggregate Analytics</Typography.Title3>
-          </Card.Body>
-          <Card.Body>
-            <Row>
-              <Col span={4}>
-                <Typography.Paragraph>
-                  <strong>Total Students:</strong> {universityAnalytics.total_students}
-                </Typography.Paragraph>
-              </Col>
-              <Col span={4}>
-                <Typography.Paragraph>
-                  <strong>Total Examinations:</strong> {universityAnalytics.total_examinations}
-                </Typography.Paragraph>
-              </Col>
-              <Col span={4}>
-                <Typography.Paragraph>
-                  <strong>Average Percentage:</strong> {universityAnalytics.average_percentage.toFixed(2)}%
-                </Typography.Paragraph>
-              </Col>
-            </Row>
-            <Row>
-              <Col span={6}>
-                <Typography.Paragraph>
-                  <strong>Grade Distribution:</strong> 
-                  {Object.entries(universityAnalytics.grade_distribution)
-                    .map(([k, v]) => `${k}: ${v}`)
-                    .join(", ")}
-                </Typography.Paragraph>
-              </Col>
-              <Col span={6}>
-                <Typography.Paragraph>
-                  <strong>Top Performers:</strong> {universityAnalytics.top_performers?.map((p: any) => `${p.name}: ${p.percentage}%`).join(", ") || "N/A"}
-                </Typography.Paragraph>
-              </Col>
-              <Col span={6}>
-                <Typography.Paragraph>
-                  <strong>Weak Topics:</strong> {universityAnalytics.weak_topics?.map((w: any) => `${w.topic}: ${w.frequency}`).join(", ") || "N/A"}
-                </Typography.Paragraph>
-              </Col>
-            </Row>
-          </Card.Body>
-        </Card>
-      )}
     </div>
   )
 }

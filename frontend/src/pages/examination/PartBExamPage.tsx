@@ -287,7 +287,7 @@ const PartBExamPage: React.FC = () => {
               style={{
                 minHeight: '300px',
                 fontSize: 14,
-                padding: 12px,
+                padding: '12px',
               }}
             />
           </Card.Body>

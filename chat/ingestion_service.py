@@ -5,7 +5,8 @@ from typing import List, Dict, Any, Optional
 from django.conf import settings
 from django.db import transaction
 
-from .models import SyllabusUpload, Topic, Subtopic, SyllabusSectionI, SyllabusSectionII, Subject
+from syllabus.models import Topic, Subtopic, SyllabusSectionI, SyllabusSectionII
+from subjects.models import Subject
 from .vector_db import VectorDatabase
 
 logger = logging.getLogger(__name__)
@@ -112,7 +113,7 @@ class SyllabusIngestionService:
             if (line[0].isupper() and len(line) < 100) or line.startswith(('•', '-', '·')):
                 # Try to extract learning objective verbs
                 obj_verbs = ['analyze', 'understand', 'apply', 'evaluate', 'describe', 
-                           'implement', 'design', 'compare', 'distinguish']
+                             'implement', 'design', 'compare', 'distinguish']
                 line_lower = line.lower()
                 found_verb = None
                 for verb in obj_verbs:

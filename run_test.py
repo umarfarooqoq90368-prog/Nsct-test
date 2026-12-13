@@ -1,44 +1,39 @@
-import os
-os.environ['DJANGO_SETTINGS_MODULE'] = 'backend.settings'
+#!/usr/bin/env python
+import subprocess, sys, os, re
 
-import django
-django.setup()
+base = r"D:\New folder (2)\Nsct test"
+apps = ['users', 'prompts', 'syllabus', 'exams', 'analytics', 'chat', 'questions', 'universities', 'departments']
 
-from users.models import User
-from exams.models import Examination
-import django.utils.timezone as tz
+results = {}
 
-# Get the test student
-user = User.objects.get(username='teststudent')
-print(f'User: {user.username}, student_id: {user.student_id}, role: {user.role}')
+for app in apps:
+    result = subprocess.run(
+        [sys.executable, 'manage.py', 'test', app, '--verbosity=2'],
+        cwd=base,
+        capture_output=True,
+        timeout=120
+    )
+    output = result.stdout.decode('utf-16', errors='replace') + result.stderr.decode('utf-16', errors='replace') if result.stderr else result.stdout.decode('utf-16', errors='replace')
+    
+    # Find total tests
+    m = re.search(r'Ran (\d+) test', output)
+    total = int(m.group(1)) if m else 0
+    
+    # Check for OK at end
+    ok = 'OK' in output
+    
+    # Check for FAIL or ERROR
+    has_fail = 'FAIL' in output
+    has_error = 'ERROR' in output
+    
+    results[app] = {
+        'total': total,
+        'ok': ok,
+        'has_fail': has_fail,
+        'has_error': has_error,
+    }
+    print(f"{app:12s}: total={total:2d}, ok={ok}, fail={has_fail}, err={has_error}")
 
-# Start a Part A examination
-start_time = tz.now()
-end_time = start_time + tz.timedelta(minutes=120)
-
-examination = Examination.objects.create(
-    student=user,
-    part='part_a',
-    exam_type='mock',
-    status='in_progress',
-    start_time=start_time,
-    end_time=end_time,
-    time_limit_minutes=120,
-    exam_token=os.urandom(32).hex()[:64],
-)
-
-print(f'Exam created: {examination.id}')
-print(f'Part: {examination.part}')
-print(f'Status: {examination.status}')
-print(f'Start time: {examination.start_time}')
-print(f'End time: {examination.end_time}')
-print(f'Duration: {examination.time_limit_minutes} minutes')
-print(f'Exam token: {examination.exam_token}')
-remaining = (examination.end_time - tz.now()).seconds
-print(f'Time remaining: {remaining} seconds')
-
-# Test the examination status
-exam = Examination.objects.filter(student=user, part='part_a').first()
-print(f'\nExam from DB: {exam.id if exam else "None"}')
-print(f'Status from DB: {exam.status if exam else "None"}')
-print(f'Time remaining from DB: {(exam.end_time - tz.now()).seconds if exam and exam.end_time else "N/A"}')
+print("\n--- Summary ---")
+grand_total = sum(r['total'] for r in results.values())
+print(f"Grand total: {grand_total}")

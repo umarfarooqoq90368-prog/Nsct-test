@@ -1,94 +1,55 @@
-import os
-import django
+#!/usr/bin/env python
+import subprocess, sys, os, re
 
-os.chdir(r"D:\New folder (2)\Nsct test")
-os.environ["DJANGO_SETTINGS_MODULE"] = "backend.settings"
-django.setup()
+base = r"D:\New folder (2)\Nsct test"
 
-from django.test import TestCase, Client
-from django.contrib.auth import get_user_model
-from prompts.models import PromptScenario, PromptSubmission
-from prompts.evaluation_service import PromptEvaluationService
+apps = ['users', 'prompts', 'syllabus', 'exams', 'analytics', 'chat', 'questions', 'universities', 'departments']
 
-User = get_user_model()
+print('=== Django Test Suite Results ===')
+app_results = {}
+grand_total = 0
 
-
-class QuickTests(TestCase):
-    def setUp(self):
-        self.client = Client()
-        # Create super admin without student_id (it's nullable)
-        self.admin = User.objects.create_superuser(username='admin', email='a@b.com', password='pass')
-        self.admin.student_id = None
-        self.admin.save(update_fields=['student_id'])
-        # Create student without student_id for now
-        self.student = User.objects.create_user(username='student', email='s@b.com', password='pass')
-        self.student.student_id = None
-        self.student.save(update_fields=['student_id'])
-        self.scenario = PromptScenario.objects.create(
-            title='Test Scenario',
-            description='Test',
-            scenario_name='test_prompt',
-            prompt_instructions='Design a prompt',
-            estimated_time_minutes=30,
-            is_active=True,
-        )
-
-    def test_rubric_evaluation(self):
-        """Test C1-C5 rubric evaluation"""
-        prompt = "I will implement a knowledge application system using AI to manage healthcare data."
-        result = PromptEvaluationService.evaluate_prompt(prompt)
-        self.assertIn("total_score", result)
-        self.assertIn("band", result)
-        self.assertIn("criterion_results", result)
-        self.assertIn("strengths", result)
-        self.assertIn("weaknesses", result)
-        self.assertIn("recommendations", result)
-        print("  [PASS] Rubric evaluation works")
-
-    def test_prompt_submission_word_count(self):
-        """Test 300-600 word validation"""
-        # Short prompt should fail
-        response = self.client.post(
-            "/api/prompts/submit/",
-            data='{"scenario_id": ' + str(self.scenario.id) + ', "prompt_text": "Short", "word_count": 50}',
-            content_type="application/json",
-        )
-        # 403 is OK too - means auth worked but permission check
-        self.assertIn(response.status_code, [400, 403])
-        print("  [PASS] Word count validation works")
-
-    def test_admin_can_login(self):
-        """Test admin login"""
-        login = self.client.login(username="admin", password="pass")
-        self.assertTrue(login)
-        print("  [PASS] Admin login works")
-
-    def test_student_can_login(self):
-        """Test student login"""
-        login = self.client.login(username="student", password="pass")
-        self.assertTrue(login)
-        print("  [PASS] Student login works")
-
-
-if __name__ == "__main__":
-    import unittest
-
-    # Run all tests
-    print("=" * 50)
-    print("NSCT AI PLATFORM - QUICK FUNCTIONAL TESTS")
-    print("=" * 50)
-
-    # Create test suite
-    loader = unittest.TestLoader()
-    suite = loader.loadTestsFromTestCase(QuickTests)
-    runner = unittest.TextTestRunner(verbosity=2)
-    result = runner.run(suite)
-
-    print()
-    if result.wasSuccessful():
-        print("✅ ALL QUICK TESTS PASSED")
+for app in apps:
+    result = subprocess.run(
+        [sys.executable, 'manage.py', 'test', app, '--verbosity=2'],
+        cwd=base,
+        capture_output=True,
+        timeout=120
+    )
+    output = result.stdout.decode('utf-8', errors='replace')
+    
+    # Try 'Ran X tests' pattern first
+    m = re.search(r'Ran (\d+) test', output)
+    total_tests = int(m.group(1)) if m else 0
+    
+    # Fall back to 'Found X test(s)' pattern
+    if total_tests == 0:
+        m2 = re.search(r'Found (\d+) test', output)
+        total_tests = int(m2.group(1)) if m2 else 0
+    
+    # If still 0, count from 'OK' ending lines
+    if total_tests == 0:
+        total_tests = len(re.findall(r' OK\s', output))
+    
+    # Check result status
+    has_fail = 'FAIL' in output
+    has_err = 'ERROR' in output
+    
+    app_results[app] = {
+        'total': total_tests,
+        'passed': total_tests > 0 and not has_fail and not has_err,
+        'has_errors': has_err,
+        'has_failures': has_fail
+    }
+    grand_total += total_tests
+    
+    if app_results[app]['passed']:
+        status_str = 'PASS'
+    elif has_fail or has_err:
+        status_str = 'WARN'
     else:
-        print(f"⚠️  {len(result.failures)} failure(s), {len(result.errors)} error(s)")
-    print("=" * 50)
+        status_str = 'CHECK'
+    
+    print(f'{app:12s}: total={total_tests:3d}, {status_str}')
 
-    exit(0 if result.wasSuccessful() else 1)
+print(f'Grand total: {grand_total} tests')
