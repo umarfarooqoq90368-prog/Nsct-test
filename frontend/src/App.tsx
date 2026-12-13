@@ -26,7 +26,7 @@ import AdminDashboard from "./pages/admin/AdminDashboard"
 
 function App() {
   return (
-    <Router>
+    <Router basename="/Nsct-test">
       <QueryClientProvider client={queryClient}>
         <Routes>
           <Route path="/" element={<LandingPage />} />
