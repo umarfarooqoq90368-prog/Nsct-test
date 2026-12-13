@@ -1,21 +1,36 @@
-#!/usr/bin/env python
-import subprocess, sys, os
+import subprocess, os
 
-os.chdir(r"D:\New folder (2)\Nsct test\frontend")
+frontend_dir = r"D:\New folder (2)\Nsct test\frontend"
 
-# Run tsc -b 
 result = subprocess.run(
-    ["cmd", "/c", "cd D:\\New folder (2)\\Nsct test\\frontend && npx tsc -b"],
-    capture_output=True,
-    text=True,
-    timeout=120
+    ["cmd", "/c", "cd \"" + frontend_dir + "\" && npx tsc -b 2>&1"],
+    capture_output=True, text=True, timeout=120
 )
+output = result.stdout + result.stderr
 
-print("=== TypeScript Compiler Results ===")
-print("stdout:", result.stdout[:3000] if result.stdout else "no stdout")
-print("stderr:", result.stderr[:1000] if result.stderr else "no stderr")
+# Find all error TS lines
+import re
+errors = re.findall(r'error TS\d+', output)
+print(f"Total 'error TS\\d+' occurrences: {len(errors)}")
 
-if result.returncode == 0:
-    print("\n✅ TypeScript compilation SUCCESSFUL - no errors")
-else:
-    print(f"\n❌ TypeScript compilation FAILED - exit code {result.returncode}")
+# Show unique error messages
+error_messages = re.findall(r'([^\n]*error TS\d+[^\n]*)', output)
+seen = set()
+unique = []
+for e in error_messages:
+    if e.strip() not in seen:
+        seen.add(e.strip())
+        unique.append(e.strip())
+
+print(f"Unique error messages: {len(unique)}")
+for u in unique:
+    print(f"  {u[:150]}")
+
+# Also check the check files
+for f in ["ts_output.txt", "tscheck.txt", "ts_out.txt"]:
+    fp = os.path.join(frontend_dir, f)
+    if os.path.exists(fp):
+        with open(fp, "r") as fh:
+            content = fh.read()
+        ts_errors = re.findall(r"error TS\d+", content)
+        print(f"{f}: {len(ts_errors)} error references")

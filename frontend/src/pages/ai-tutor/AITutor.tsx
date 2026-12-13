@@ -292,7 +292,7 @@ const AITutor: React.FC<AITutorProps> = ({ studentId, initialProgram, initialSub
                 ))}
               </div>
             )}
-          </Card.Body>
+          </Card.Header>
         </Card>
 
         {/* Send message form */}
@@ -323,7 +323,7 @@ const AITutor: React.FC<AITutorProps> = ({ studentId, initialProgram, initialSub
                 </Col>
               </Row>
             </Form>
-          </Card.Body>
+          </Card.Header>
         </Card>
       </main>
 
@@ -332,7 +332,7 @@ const AITutor: React.FC<AITutorProps> = ({ studentId, initialProgram, initialSub
         <Card className="references-card">
           <Card.Header>
             <Typography.Title3>Source References</Typography.Title3>
-          </Card.Body>
+          </Card.Header>
           <Typography.Paragraph>
             Based on your syllabus, here are relevant concepts:
           </Typography.Paragraph>

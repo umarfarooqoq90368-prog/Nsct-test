@@ -186,7 +186,7 @@ const AnalyticsPage: React.FC = () => {
                   <Card className="chart-card">
                     <Card.Header>
                       <Typography.Title3>Topic-Wise Performance</Typography.Title3>
-                    </Card.Body>
+                    </Card.Header>
                     <ResponsiveContainer width="100%" height={300}>
                       <BarChart data={studentResult.topic_performance.map(t => ({...t, accuracy: t.accuracy}))}>
                         <XAxis dataKey="topic" />
@@ -199,7 +199,7 @@ const AnalyticsPage: React.FC = () => {
                             value={({ value }: any) => `${value}%`}
                             position="end"
                             angle={- Math.PI / 2}
-                            offset {-5}
+                            offset={-5}
                             style={{ fill: "#fff", fontSize: 12 }}
                           />
                         </Bar>
@@ -213,7 +213,7 @@ const AnalyticsPage: React.FC = () => {
                   <Card className="chart-card">
                     <Card.Header>
                       <Typography.Title3>Subject-Wise Performance</Typography.Title3>
-                    </Card.Body>
+                    </Card.Header>
                     <ResponsiveContainer width="100%" height={300}>
                       <BarChart data={studentResult.subject_performance.map(s => ({...s, accuracy: s.accuracy}))}>
                         <XAxis dataKey="subject" />
@@ -226,7 +226,7 @@ const AnalyticsPage: React.FC = () => {
                             value={({ value }: any) => `${value}%`}
                             position="end"
                             angle={- Math.PI / 2}
-                            offset {-5}
+                            offset={-5}
                             style={{ fill: "#fff", fontSize: 12 }}
                           />
                         </Bar>
@@ -240,7 +240,7 @@ const AnalyticsPage: React.FC = () => {
                   <Card className="recommendations-card">
                     <Card.Header>
                       <Typography.Title3>Personalized Recommendations</Typography.Title3>
-                    </Card.Body>
+                    </Card.Header>
                     <ul>
                       {studentResult.recommendations.map((rec, idx) => (
                         <li key={idx} style={{ marginBottom: 10, paddingLeft: 10, borderLeft: "2px solid #82ca9d" }}>
