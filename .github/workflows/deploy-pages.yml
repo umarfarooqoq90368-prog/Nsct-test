@@ -63,5 +63,3 @@ jobs:
     steps:
       - name: Deploy to GitHub Pages
         uses: actions/deploy-pages@v4
-        with:
-          pages-url: https://umarfarooqoq90368-prog.github.io/Nsct-test/
